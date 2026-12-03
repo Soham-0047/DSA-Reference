@@ -12,29 +12,35 @@ F
 D 
 end
 */
-console.log("Start");
+// console.log("Start");
 
-async function foo1(){
-    console.log("A");
-    await foo2();
-    console.log("B")
+// async function foo1(){
+//     console.log("A");
+//     await foo2();
+//     console.log("B")
+// }
+
+// async function foo2(){
+//     console.log("C");
+// }
+
+// setTimeout(() => {
+//     console.log("D");
+// },0)
+
+// foo1();
+
+// new Promise((resolve) => {
+//     console.log("E");
+//     resolve();
+// }).then(() => {
+//     console.log("F");
+// })
+
+// console.log("end")
+
+for(let i=0; i<5; i++){
+    setTimeout(() => {
+        console.log(i);
+    },1000)
 }
-
-async function foo2(){
-    console.log("C");
-}
-
-setTimeout(() => {
-    console.log("D");
-},0)
-
-foo1();
-
-new Promise((resolve) => {
-    console.log("E");
-    resolve();
-}).then(() => {
-    console.log("F");
-})
-
-console.log("end")
