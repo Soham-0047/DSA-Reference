@@ -5,10 +5,14 @@ class node {
     public:
     int data;
     node *next;
+    node *prev;
+    node *random;
 
     node(int val){
         data = val;
         next = NULL;
+        prev =  NULL;
+        random = NULL;
     }
 };
 
@@ -97,6 +101,44 @@ class list {
 
         return -1;
     }
+
+    bool detectCycle(){
+        node* fast =  head;
+        node* slow = head;
+
+        while(fast != slow && fast->next != NULL){
+            slow = slow->next;
+            fast = fast->next->next;
+            if(slow == fast) return true;
+        }
+        return false;
+    }
+
+    // duplicate the linked list with random pointers
+
+
+
+    //doubly linked list
+    void dl_push_front(int val){
+        node* dp =  new node(val);
+        if(head == NULL){
+            head = tail =  dp;
+        } else {
+            dp->next = head;
+            head->prev = dp;
+            head = dp;
+        }
+    }
+
+    void printdl(){
+        node* tmp = head;
+        while(tmp != NULL){
+            cout<< " |"<<tmp->prev<<" | "<<tmp->data<< " | "<<tmp->next<<"| "<< "<=>";
+            tmp = tmp->next;
+        }
+        cout<<endl;
+    }
+
     void print(){
         node *tmp = head;
         while(tmp != NULL){
@@ -106,23 +148,28 @@ class list {
         // cout<<"\n"<<tail->data<<endl;
         cout<<endl;
     }
-
 };
 
 int main(){
 list ll;
-ll.push_front(34);
-ll.push_front(324);
-ll.push_front(134);
-ll.push_front(434);
-ll.push_back(3232);
+// ll.push_front(34);
+// ll.push_front(324);
+// ll.push_front(134);
+// ll.push_front(434);
+// ll.push_back(3232);
 // ll.print();
 // ll.pop_front();
 // ll.print();
 // ll.pop_back();
-ll.insert_middle(3,4500);
-ll.print();
+// ll.insert_middle(3,4500);
+// ll.print();
 
 // int b =ll.search(134);
 // cout<<ll.search(4500)<<endl;
+ll.dl_push_front(14);
+ll.dl_push_front(54);
+ll.dl_push_front(884);
+ll.dl_push_front(314);
+ll.printdl();
+
 }
